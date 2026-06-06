@@ -9,6 +9,7 @@ namespace HMS.BLL.Mapper
         public CustomProfile()
         {
             CreateMap<Hospital, HospitalDto>().ReverseMap();
+            CreateMap<Department, DepartmentDto>().ReverseMap();
         }
     }
 }

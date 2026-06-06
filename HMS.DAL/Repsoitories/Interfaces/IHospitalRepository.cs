@@ -10,7 +10,7 @@ namespace HMS.DAL.Repsoitories.Interfaces
     public interface IHospitalRepository
     {
         // Creat CRUD operations for Hospital entity
-            Task<Hospital> GetByIdAsync(int id);
+        Task<Hospital> GetByIdAsync(int id);
         Task<IEnumerable<Hospital>> GetAllAsync();
         Task<Hospital> CreateAsync(Hospital hospital);
         Task<Hospital> UpdateAsync(Hospital hospital);

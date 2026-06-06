@@ -8,9 +8,8 @@ using System.Threading.Tasks;
 
 namespace HMS.BLL.Dtos
 {
-    public class HospitalDto
+    public class HospitalDto : BaseDto
     {
-        public int Id { get; set; }
         [DisplayName("xestexana adi")]
         [Required(ErrorMessage = "xestexana adi bos buraxila bilmez")]
         [StringLength(100, MinimumLength = 3, ErrorMessage = "xestexana adi 3-100 simvol araliginda olmalidir")]

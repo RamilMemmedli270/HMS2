@@ -7,15 +7,19 @@ namespace HMS.UI.Controllers
     public class HospitalController : Controller
     {
         private readonly IHospitalService _hospitalService;
+        private readonly ILogger<HospitalController> _logger;
 
-        public HospitalController(IHospitalService hospitalService)
+        public HospitalController(IHospitalService hospitalService, ILogger<HospitalController> logger)
         {
             _hospitalService = hospitalService;
+            _logger = logger;
         }
 
         public async Task<IActionResult> Index()
         {
             var hospitals = await _hospitalService.GetAllAsync();
+            _logger.LogInformation("Fetched {Count} hospitals", hospitals.Count());
+
             return View(hospitals);
         }
         [HttpGet]
@@ -28,6 +32,9 @@ namespace HMS.UI.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(HospitalDto hospitalDto)
         {
+            _logger.LogInformation("Creating hospital with name: {Name}, {Date}", hospitalDto.Name, DateTime.Now);
+            // Additional logging can be dated here for other properties if needed
+            
             if (!ModelState.IsValid)
             {
                 return View(hospitalDto);

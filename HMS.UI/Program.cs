@@ -21,6 +21,8 @@ namespace HMS.UI
             builder.Services.AddAutoMapper(x => x.AddProfile<CustomProfile>());
             builder.Services.AddScoped<IHospitalRepository, HospitalRepository>();
             builder.Services.AddScoped<IHospitalService, HospitalService>();
+            builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+            builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 
 
             var app = builder.Build();
